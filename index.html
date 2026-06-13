@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Leos hus — attefallshus 29,9 m²</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,50;1,9..144,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Spline+Sans+Mono:wght@300..500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --paper-deep: #efe8d9;
+    --ink: #22201c;
+    --ink-soft: #6b6459;
+    --falu: #963a28;
+    --line: #d8cfbd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #565049; }
+  @page { size: 320mm 180mm; margin: 0; }
+  .slide {
+    width: 320mm; height: 180mm;
+    background: var(--paper);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+    margin: 5mm auto;
+    font-family: "Newsreader", Georgia, serif;
+  }
+  @media print {
+    body { background: none; }
+    .slide { margin: 0; page-break-after: always; }
+  }
+  .display { font-family: "Fraunces", Georgia, serif; }
+  .mono { font-family: "Spline Sans Mono", monospace; }
+  .label {
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--falu); font-weight: 400;
+  }
+  .folio {
+    position: absolute; bottom: 8mm; right: 12mm;
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 7.5pt; letter-spacing: 0.18em; color: var(--ink-soft);
+  }
+  .folio-title {
+    position: absolute; bottom: 8mm; left: 12mm;
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 7.5pt; letter-spacing: 0.18em; color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+  .rule { border: none; border-top: 1px solid var(--line); }
+
+  /* ---------- 1. OMSLAG ---------- */
+  .cover { background: #1d1b18; }
+  .cover img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.92;
+  }
+  .cover::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(20,16,12,0.72) 0%, rgba(20,16,12,0.12) 45%, rgba(20,16,12,0) 70%);
+  }
+  .cover-text { position: absolute; left: 14mm; bottom: 16mm; z-index: 2; color: #f6f1e7; }
+  .cover-text .kicker {
+    font-family: "Spline Sans Mono", monospace; font-size: 9pt;
+    letter-spacing: 0.3em; text-transform: uppercase; color: #e8c9a8;
+    margin-bottom: 5mm;
+  }
+  .cover-text h1 {
+    font-family: "Fraunces", serif; font-weight: 350; font-size: 64pt;
+    line-height: 0.98; letter-spacing: 0.01em;
+  }
+  .cover-text h1 em { font-style: italic; font-weight: 320; }
+  .cover-text .sub {
+    margin-top: 5mm; font-size: 13pt; font-weight: 300; color: #ded5c4;
+    font-style: italic;
+  }
+  .cover-corner {
+    position: absolute; top: 10mm; right: 12mm; z-index: 2; text-align: right;
+    font-family: "Spline Sans Mono", monospace; font-size: 8pt;
+    letter-spacing: 0.2em; color: #ded5c4; line-height: 2;
+  }
+
+  /* ---------- 2. FAKTA ---------- */
+  .facts { display: flex; height: 100%; }
+  .facts-left { width: 44%; padding: 16mm 12mm 16mm 14mm; display: flex; flex-direction: column; }
+  .facts-left h2 { font-family: "Fraunces", serif; font-weight: 380; font-size: 30pt; line-height: 1.05; margin: 6mm 0 7mm; }
+  .facts-left p.intro { font-size: 12.5pt; line-height: 1.55; font-weight: 300; color: var(--ink); max-width: 58ex; }
+  .facts-table { margin-top: 9mm; }
+  .facts-table .row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 2.6mm 0; border-bottom: 1px solid var(--line);
+    font-size: 10.5pt;
+  }
+  .facts-table .row:first-child { border-top: 1px solid var(--line); }
+  .facts-table .k { color: var(--ink-soft); font-style: italic; }
+  .facts-table .v { font-family: "Spline Sans Mono", monospace; font-size: 9.5pt; }
+  .facts-right { width: 56%; position: relative; }
+  .facts-right img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- bildpar ---------- */
+  .pair { padding: 14mm 14mm 18mm; height: 100%; display: flex; flex-direction: column; }
+  .pair h2 { font-family: "Fraunces", serif; font-weight: 380; font-size: 24pt; margin: 4mm 0 7mm; }
+  .pair-imgs { flex: 1; display: flex; gap: 6mm; min-height: 0; }
+  .pair-imgs figure { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .pair-imgs img { width: 100%; flex: 1; object-fit: cover; min-height: 0; }
+  .pair-imgs figcaption {
+    margin-top: 3mm; font-size: 10pt; font-style: italic; color: var(--ink-soft);
+  }
+  .pair-imgs figcaption b { font-style: normal; font-weight: 600; color: var(--ink); }
+
+  /* ---------- fullbleed foto ---------- */
+  .photo { background: #1d1b18; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo .plate {
+    position: absolute; left: 12mm; bottom: 12mm; z-index: 2;
+    background: rgba(246,241,231,0.93); padding: 5mm 7mm 5.5mm;
+    max-width: 96mm;
+  }
+  .photo .plate .label { margin-bottom: 2mm; display: block; }
+  .photo .plate p { font-size: 10.5pt; line-height: 1.45; font-style: italic; color: var(--ink); }
+
+  /* ---------- ritningsblad ---------- */
+  .sheet { padding: 12mm 14mm 18mm; height: 100%; display: flex; flex-direction: column; }
+  .sheet h2 { font-family: "Fraunces", serif; font-weight: 380; font-size: 22pt; margin: 3mm 0 6mm; }
+  .sheet-frame {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 1.5mm 6mm rgba(34,32,28,0.10);
+    padding: 3mm;
+  }
+  .sheet-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .sheet-duo { flex: 1; min-height: 0; display: flex; gap: 7mm; }
+  .sheet-duo .col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .sheet-duo .sheet-frame { flex: 1; }
+  .sheet-duo .cap { margin-top: 3mm; font-size: 9.5pt; font-style: italic; color: var(--ink-soft); }
+
+  /* ---------- snickarsida ---------- */
+  .notes-slide { padding: 16mm 14mm 18mm; height: 100%; }
+  .notes-slide h2 { font-family: "Fraunces", serif; font-weight: 380; font-size: 30pt; margin: 5mm 0 8mm; }
+  .notes-cols { display: flex; gap: 12mm; }
+  .notes-cols .col { flex: 1; }
+  .note {
+    padding: 4mm 0; border-top: 1px solid var(--line);
+    font-size: 10.5pt; line-height: 1.5;
+  }
+  .note b { font-weight: 600; }
+  .note .num {
+    font-family: "Spline Sans Mono", monospace; color: var(--falu);
+    font-size: 9pt; margin-right: 3mm;
+  }
+  .colophon {
+    position: absolute; bottom: 16mm; left: 14mm; right: 14mm;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--ink); padding-top: 4mm;
+  }
+  .colophon .display { font-size: 14pt; font-style: italic; font-weight: 350; }
+  .colophon .mono { font-size: 8pt; letter-spacing: 0.18em; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<!-- ═══ 1. OMSLAG ═══ -->
+<div class="slide cover">
+  <img src="deck_assets/fran_havet-falurod.jpg" alt="">
+  <div class="cover-corner">ATTEFALLSHUS 29,9 M²<br>SKÄRGÅRDEN · 2026</div>
+  <div class="cover-text">
+    <div class="kicker">Ett litet hus vid vattnet</div>
+    <h1>Leos <em>hus</em></h1>
+    <div class="sub">7,20 × 4,15 meter · sovrum, sovloft, kök och bad · ritat för en plats på hällarna</div>
+  </div>
+</div>
+
+<!-- ═══ 2. PLANEN — SÄLJCOPY ═══ -->
+<div class="slide">
+  <div class="notes-slide">
+    <span class="label">Planen</span>
+    <h2 style="font-size: 34pt; max-width: 230mm;">29,9 kvadratmeter.<br>Inte en av dem är död yta.</h2>
+    <p style="font-size: 13pt; line-height: 1.6; font-weight: 300; max-width: 168mm; margin-bottom: 9mm;">
+      Tricket i det här huset är inte storleken — det är sektionen. Allt som
+      tål lågt tak (bad, hall, klädkammare) är samlat i en kompakt volym i
+      ena änden. Allt som mår bra av rymd får den: kök, matplats och sovrum
+      står under öppet tak ända upp till nocken. Och ovanpå våtdelen ligger
+      en hel extra sovplats som inte kostar en enda kvadratmeter byggnadsarea.
+    </p>
+    <div class="notes-cols">
+      <div class="col">
+        <div class="note"><span class="num">01</span><b>Trappan är planens smartaste drag.</b> Den kliver upp tvärs huset och landar exakt vid nocklinjen — den enda punkten på loftet där ståhöjden är som störst. Geometrin är använd, inte bekämpad.</div>
+        <div class="note"><span class="num">02</span><b>Två riktiga sovplatser — fyra bäddar.</b> Eget sovrum med havsutsikt i öster, sovloft för två till under nocken. Det är skillnaden mellan en stuga och ett hus som går att hyra ut.</div>
+      </div>
+      <div class="col">
+        <div class="note"><span class="num">03</span><b>Ljus hela dagen.</b> Dagsljus genom glasdörren och fönstret i söder, arbetsljus över köksbänken i norr — och i sovrummet havet genom östgaveln. Litet hus, aldrig mörkt.</div>
+        <div class="note"><span class="num">04</span><b>Gäster behöver aldrig fundera.</b> Entrén landar mitt i den sociala ytan; bad och klädkammare nås via en egen liten hall. Inga rum genom rum, inga kompromisser som märks vid frukost.</div>
+      </div>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">02</div>
+</div>
+
+<!-- ═══ 3. HUSET I KORTHET ═══ -->
+<div class="slide">
+  <div class="facts">
+    <div class="facts-left">
+      <span class="label">Huset i korthet</span>
+      <h2>Litet på utsidan,<br>helt på insidan.</h2>
+      <p class="intro">Ett attefallshus på maximala 29,9 m² som rymmer ett riktigt
+      boende: eget sovrum, badrum och klädkammare, kök och matplats under
+      öppet tak till nock — och ett sovloft ovanpå våtdelen, dit en brant
+      trappa kliver upp precis vid nocklinjen där ståhöjden är som störst.</p>
+      <div class="facts-table">
+        <div class="row"><span class="k">Byggnadsarea</span><span class="v">29,9 m² (7,20 × 4,15)</span></div>
+        <div class="row"><span class="k">Boarea markplan</span><span class="v">ca 21 m²</span></div>
+        <div class="row"><span class="k">Sovloft</span><span class="v">ca 8 m²</span></div>
+        <div class="row"><span class="k">Nockhöjd</span><span class="v">4,0 m · sadeltak ca 35°</span></div>
+        <div class="row"><span class="k">Rum</span><span class="v">sovrum · bad · hall · klädkammare · kök/vardagsrum</span></div>
+        <div class="row"><span class="k">Takhöjd vardagsrum</span><span class="v">öppet till nock, ca 3,7 m</span></div>
+      </div>
+    </div>
+    <div class="facts-right">
+      <img src="deck_assets/sydvast-falurod.jpg" alt="">
+    </div>
+  </div>
+  <div class="folio">03</div>
+</div>
+
+<!-- ═══ 3. TVÅ KARAKTÄRER ═══ -->
+<div class="slide">
+  <div class="pair">
+    <span class="label">Exteriör · färgsättning</span>
+    <h2>Två karaktärer — samma hus.</h2>
+    <div class="pair-imgs">
+      <figure>
+        <img src="deck_assets/sydvast-falurod.jpg" alt="">
+        <figcaption><b>Faluröd med vita knutar.</b> Det klassiska skärgårdshuset — åldras vackert, kräver lite.</figcaption>
+      </figure>
+      <figure>
+        <img src="deck_assets/sydvast-svart.jpg" alt="">
+        <figcaption><b>Svartlaserad träpanel.</b> Stramare och nutida — smälter in mot hällar och tallstammar.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">04</div>
+</div>
+
+<!-- ═══ 4. FRÅN HAVET ═══ -->
+<div class="slide photo">
+  <img src="deck_assets/fran_havet-svart.jpg" alt="">
+  <div class="plate">
+    <span class="label">Från vattnet</span>
+    <p>Östgavelns stora fönster vänder sovrummet mot havet. Bryggan och
+    badstegen ligger några meter nedanför huset på hällarna.</p>
+  </div>
+</div>
+
+<!-- ═══ 5. PLANRITNING ═══ -->
+<div class="slide">
+  <div class="sheet">
+    <span class="label">Ritningar · blad 1 av 5</span>
+    <h2>Planritning — markplan</h2>
+    <div class="sheet-frame"><img src="deck_assets/blad1.png" alt=""></div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">06</div>
+</div>
+
+<!-- ═══ 6. LOFT + SEKTION ═══ -->
+<div class="slide">
+  <div class="sheet">
+    <span class="label">Ritningar · blad 2 och 5</span>
+    <h2>Sovloftet och snittet genom trappan</h2>
+    <div class="sheet-duo">
+      <div class="col">
+        <div class="sheet-frame"><img src="deck_assets/blad2.png" alt=""></div>
+        <div class="cap">Loftet är L-format, ca 8 m², med räcke mot öppningen och uppstigning vid nocklinjen.</div>
+      </div>
+      <div class="col">
+        <div class="sheet-frame"><img src="deck_assets/blad5.png" alt=""></div>
+        <div class="cap">Sektion A–A: trappan landar där taket är som högst; passagen under loftet har 2,10 m.</div>
+      </div>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">07</div>
+</div>
+
+<!-- ═══ 7. FASADER ═══ -->
+<div class="slide">
+  <div class="sheet">
+    <span class="label">Ritningar · blad 3 och 4</span>
+    <h2>Fasader</h2>
+    <div class="sheet-duo">
+      <div class="col">
+        <div class="sheet-frame"><img src="deck_assets/blad3.png" alt=""></div>
+        <div class="cap">Långsidorna: entrén mot söder, köksfönstret mot norr.</div>
+      </div>
+      <div class="col">
+        <div class="sheet-frame"><img src="deck_assets/blad4.png" alt=""></div>
+        <div class="cap">Gavlarna: loftfönstret i väster, sovrummets stora fönster i öster.</div>
+      </div>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">08</div>
+</div>
+
+<!-- ═══ 8. INTERIÖR VARDAGSRUM ═══ -->
+<div class="slide photo">
+  <img src="deck_assets/interior-vardagsrum.jpg" alt="">
+  <div class="plate">
+    <span class="label">Interiör · kök och vardagsrum</span>
+    <p>Öppet till nock över matplatsen. Köket ligger i en rad under
+    norrfönstret, trappan till loftet kliver upp längs våtdelen.</p>
+  </div>
+</div>
+
+<!-- ═══ 9. INTERIÖR LOFT + SOVRUM ═══ -->
+<div class="slide">
+  <div class="pair">
+    <span class="label">Interiör · sovplatser</span>
+    <h2>Loftet och sovrummet.</h2>
+    <div class="pair-imgs">
+      <figure>
+        <img src="deck_assets/interior-loft.jpg" alt="">
+        <figcaption><b>Sovloftet.</b> Krypin under nocken — verklig fri höjd ca 1,4–1,5 m vid nock, lägre än bilden antyder.</figcaption>
+      </figure>
+      <figure>
+        <img src="deck_assets/interior-sovrum.jpg" alt="">
+        <figcaption><b>Sovrummet mot öster.</b> Bilden visar helglasad gavel — ritningens grundutförande är ett 14×12-fönster, glasparti är option.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">10</div>
+</div>
+
+<!-- ═══ 11. MATERIALSPECIFIKATION ═══ -->
+<div class="slide">
+  <div class="facts">
+    <div class="facts-left" style="width: 46%;">
+      <span class="label">Materialspecifikation</span>
+      <h2>Vad huset<br>består av.</h2>
+      <p class="intro">Alla mängder är räknade ur ritningsgeometrin och samlade i en
+      egen specifikation om tolv byggdelar — så att flera snickare prissätter
+      exakt samma hus och offerterna blir jämförbara på riktigt.</p>
+      <p style="font-size: 10.5pt; line-height: 1.55; margin-top: 6mm; color: var(--ink-soft); font-style: italic;">
+      Tre poster hålls medvetet öppna för snickarens besked: grundläggningen
+      (plintar eller platta, avgörs av marken), väggtjockleken (200 mm i
+      ritning, 250–300 mm för bostadsstandard) och nockbalkens dimension —
+      vardagsrum och sovrum står öppna till nock.</p>
+    </div>
+    <div style="width: 54%; padding: 16mm 14mm 16mm 0; display: flex; flex-direction: column; justify-content: center;">
+      <div class="facts-table">
+        <div class="row"><span class="k">Konstruktionsvirke</span><span class="v">ca 430 lm</span></div>
+        <div class="row"><span class="k">Fasadpanel, stående</span><span class="v">73 m² (inkl. spill)</span></div>
+        <div class="row"><span class="k">Tak — råspont + plåt</span><span class="v">48 + 44 m²</span></div>
+        <div class="row"><span class="k">Isolering golv/vägg/tak</span><span class="v">126 m²</span></div>
+        <div class="row"><span class="k">Fönster + dörrar</span><span class="v">7 + 4 enheter (littera F1–F7, D1–D4)</span></div>
+        <div class="row"><span class="k">Invändigt golv</span><span class="v">34 m² ekplank</span></div>
+        <div class="row"><span class="k">Kök / våtrum</span><span class="v">2,0 m köksrad · bad 2,7 m² enl. BBV</span></div>
+        <div class="row"><span class="k">Trappa + räcken</span><span class="v">12 steg · ca 8,5 lm räcke och handledare</span></div>
+      </div>
+      <p style="font-size: 8.5pt; color: var(--ink-soft); margin-top: 4mm; font-family: 'Spline Sans Mono', monospace; letter-spacing: 0.08em;">FULLSTÄNDIG LISTA: MATERIALSPECIFIKATION.PDF — KALKYLMÄNGDER, EJ BESTÄLLNINGSUNDERLAG</p>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">11</div>
+</div>
+
+<!-- ═══ 12. BUDGET ═══ -->
+<div class="slide">
+  <div class="facts">
+    <div class="facts-left" style="width: 46%;">
+      <span class="label">Budget · estimat</span>
+      <h2 style="margin-bottom: 4mm;">Ramen att<br>förhandla mot:</h2>
+      <div style="font-family:'Fraunces',serif; font-weight:340; font-size:42pt; line-height:1; color: var(--falu); margin-bottom: 5mm;">1,0–1,6 <em style="font-weight:320; font-size:24pt;">MSEK</em></div>
+      <p class="intro" style="font-size: 11pt;">Komplett hus inkl. moms, platsbyggt med anlitad
+      snickare, prisnivå Stockholm 2026. Korsvaliderat mot marknadens
+      nyckelfärdiga 30 m²-hus (0,85–1,2 MSEK plus kringkostnader 0,2–0,3) —
+      samma härad.</p>
+      <p style="font-size: 10.5pt; line-height: 1.55; margin-top: 5mm; color: var(--ink-soft); font-style: italic;">
+      Utanför ramen och utreds först: VA-lösning, elservis, eventuell
+      sprängning — och +15–30 % på det mesta om tomten ligger på ö utan
+      vägförbindelse.</p>
+    </div>
+    <div style="width: 54%; padding: 16mm 14mm 16mm 0; display: flex; flex-direction: column; justify-content: center;">
+      <div class="facts-table">
+        <div class="row"><span class="k">Material, byggdelar 1–11</span><span class="v">437 – 645 tkr</span></div>
+        <div class="row"><span class="k">Snickararbete, 520–760 h</span><span class="v">317 – 608 tkr</span></div>
+        <div class="row"><span class="k">El, VVS, värmepump</span><span class="v">155 – 235 tkr</span></div>
+        <div class="row"><span class="k">Bygganmälan, etablering, avfall</span><span class="v">45 – 90 tkr</span></div>
+        <div class="row" style="font-weight:600;"><span class="k" style="font-style:normal; color:var(--ink);">Summa (estimat)</span><span class="v">954 – 1 578 tkr</span></div>
+        <div class="row"><span class="k">Ev. ROT-avdrag (bekräfta m. Skatteverket)</span><span class="v">− upp till 100 tkr</span></div>
+        <div class="row"><span class="k">Bruttointäkt täcker bygget, 100 nätter/år</span><span class="v">2,9 – 4,6 år</span></div>
+      </div>
+      <p style="font-size: 8.5pt; color: var(--ink-soft); margin-top: 4mm; font-family: 'Spline Sans Mono', monospace; letter-spacing: 0.08em;">DETALJER: BUDGET.PDF — SAMTLIGA BELOPP ESTIMAT · PAYBACK = RÄKNEEXEMPEL BRUTTO</p>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">12</div>
+</div>
+
+<!-- ═══ 13. UTHYRNING ═══ -->
+<div class="slide">
+  <div class="notes-slide">
+    <span class="label">Uthyrning</span>
+    <h2 style="font-size: 26pt;">Huset ska arbeta.</h2>
+    <div style="font-family:'Fraunces',serif; font-weight:340; font-size:58pt; line-height:1; margin: 8mm 0 3mm; color: var(--falu);">3 500 kr <em style="font-weight:320;">/ natt</em></div>
+    <p style="font-size:11.5pt; font-style:italic; color:var(--ink-soft); margin-bottom: 8mm;">Eget sovrum, sovloft för fler gäster, fullt kök och bad — och havet nedanför hällarna.</p>
+    <div class="notes-cols">
+      <div class="col">
+        <div class="note" style="display:flex; justify-content:space-between;"><span>50 uthyrda nätter per år</span><span class="mono" style="font-size:10pt;">175 000 kr</span></div>
+        <div class="note" style="display:flex; justify-content:space-between;"><span>100 uthyrda nätter per år</span><span class="mono" style="font-size:10pt;">350 000 kr</span></div>
+        <div class="note" style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line);"><span>150 uthyrda nätter per år</span><span class="mono" style="font-size:10pt;">525 000 kr</span></div>
+      </div>
+      <div class="col">
+        <div class="note" style="border-top:none;">
+          Räkneexempel, bruttointäkt: nattpris × antal nätter. Beläggningen är
+          ett antagande — inte en prognos — och drift, städ, el och eventuell
+          plattformsavgift tillkommer. Det priset kräver är samma sak som
+          ritningen redan siktar på: riktigt kök, riktigt badrum, sovrum med
+          havsutsikt och en exteriör som ser ut som skärgården.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="folio-title">LEOS HUS</div>
+  <div class="folio">13</div>
+</div>
+
+<!-- ═══ 14. TILL SNICKAREN ═══ -->
+<div class="slide">
+  <div class="notes-slide">
+    <span class="label">Till snickaren</span>
+    <h2>Fem saker att börja med.</h2>
+    <div class="notes-cols">
+      <div class="col">
+        <div class="note"><span class="num">01</span><b>Väggtjocklek först.</b> Ritningen räknar 200 mm yttervägg; uppvärmd bostad landar ofta på 250–300 mm. Yttermåtten är låsta av 30 m²-gränsen — det är innermåtten som justeras, och de styr trappa och kök.</div>
+        <div class="note"><span class="num">02</span><b>Trappan.</b> Rak lofttrappa tvärs huset, ~49° (12 steg), mynnar vid nocklinjen. Utförande väljs tillsammans — tätstegstrappa är alternativet om den känns för brant.</div>
+        <div class="note"><span class="num">03</span><b>Loftbjälklaget.</b> Förslag 45×220 c/c 600 ger 2,10 m innerhöjd i bad, hall och klädkammare.</div>
+      </div>
+      <div class="col">
+        <div class="note"><span class="num">04</span><b>Grund och mark.</b> Grundläggning ej projekterad — plintar eller platta avgörs på plats. Nockhöjden 4,0 m räknas från medelmarknivå.</div>
+        <div class="note"><span class="num">05</span><b>Formalia.</b> Bygganmälan och startbesked krävs före byggstart; 4,5 m till tomtgräns utan grannmedgivande. Komplementbostadshus → BBR:s bostadskrav gäller. El och VVS projekteras med respektive installatör.</div>
+      </div>
+    </div>
+    <div class="colophon">
+      <span class="display">Leos hus — ritat med kärlek, byggt för hällarna.</span>
+      <span class="mono">RITNINGAR.PDF · MATERIALSPECIFIKATION.PDF · BUDGET.PDF · 2026-06-12</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
